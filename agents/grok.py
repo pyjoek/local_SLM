@@ -14,7 +14,7 @@ MODE = (sys.argv[1] if len(sys.argv) > 1 else os.getenv("AGENT_MODE", "secretary
 if MODE not in ("secretary", "dev", "sysadmin"):
     sys.exit("mode must be: secretary | dev | sysadmin")
 
-DEFAULT_MODELS = {"secretary": "qwen3:4b", "dev": "qwen3:4b", "sysadmin": "qwen3:4b"}
+DEFAULT_MODELS = {"secretary": "qwen3:1.7b-q4_K_M", "dev": "qwen3:1.7b-q4_K_M", "sysadmin": "qwen3:1.7b-q4_K_M"}
 MODEL = os.getenv("AGENT_MODEL", DEFAULT_MODELS[MODE])
 OWNER = os.getenv("AGENT_OWNER", "Joel (pyjoek)")
 ROOT = pathlib.Path.cwd().resolve()
